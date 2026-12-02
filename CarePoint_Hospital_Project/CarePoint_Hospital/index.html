@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint | Hospital Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✚</span><span>Care<span class="brand-light">Point</span></span></div>
+    <p class="side-label">MENU</p>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="patients"><span>♙</span> Patients</button>
+      <button class="nav-item" data-page="doctors"><span>⚕</span> Doctors</button>
+      <button class="nav-item" data-page="appointments"><span>▣</span> Appointments</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">?</span><p>Need help?</p><small>Contact your system administrator</small></div><div class="profile"><div class="avatar">AD</div><div><strong>Admin Desk</strong><small>Administrator</small></div><span class="dots">···</span></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">OVERVIEW</p><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><div class="date-pill">◷ <span id="today"></span></div><div class="avatar top-avatar">AD</div></div></header>
+
+    <section id="dashboard-page" class="page active">
+      <div class="welcome"><div><p class="eyebrow light">CARE AT A GLANCE</p><h2>Good day, Admin 👋</h2><p>Here's what's happening at your hospital today.</p></div><div class="welcome-symbol">✚</div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon teal">♙</div><span>Total patients</span><strong id="patient-count">0</strong><small class="positive">Registered patients</small></article>
+        <article class="stat-card"><div class="stat-icon blue">⚕</div><span>Doctors</span><strong>12</strong><small>Across 6 departments</small></article>
+        <article class="stat-card"><div class="stat-icon purple">▣</div><span>Appointments</span><strong id="appointment-count">0</strong><small>Scheduled in this demo</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◷</div><span>Departments</span><strong>6</strong><small>Care teams available</small></article>
+      </div>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3>Recent patients</h3><p>Latest patient registrations</p></div><button class="text-button" data-page="patients">View all →</button></div><div id="recent-patients"></div></section><section class="panel"><div class="panel-heading"><div><h3>Today's schedule</h3><p>Upcoming appointments</p></div><button class="text-button" data-page="appointments">View all →</button></div><div id="schedule-preview"></div></section></div>
+    </section>
+
+    <section id="patients-page" class="page">
+      <div class="section-toolbar"><div><h2>Patient directory</h2><p>Manage registered patients</p></div><button class="primary" id="show-add-form">＋ Add patient</button></div>
+      <section class="panel add-patient-panel" id="add-patient-panel"><div class="panel-heading"><div><h3>Register a patient</h3><p>Fill in the details below</p></div></div><form id="patient-form"><div class="form-row"><label>Full name<input name="name" placeholder="Patient name" required></label><label>Age<input name="age" type="number" min="1" max="120" placeholder="Age" required></label></div><div class="form-row"><label>Department<select name="department" required><option value="">Select department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>General Medicine</option><option>Dental</option><option>Pediatrics</option></select></label><label>Contact number<input name="phone" type="tel" placeholder="Phone number" required></label></div><div class="modal-actions"><button class="primary" type="submit">Save patient</button></div></form></section>
+      <div class="panel"><div class="search-row"><input id="patient-search" type="search" placeholder="Search by name or department..."><span id="patient-total" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Patient ID</th><th>Department</th><th>Age</th><th>Status</th></tr></thead><tbody id="patient-table"></tbody></table></div></div>
+    </section>
+
+    <section id="doctors-page" class="page">
+      <div class="section-toolbar"><div><h2>Medical team</h2><p>Doctors across our departments</p></div></div><div class="doctor-grid" id="doctor-grid"></div>
+    </section>
+
+    <section id="appointments-page" class="page">
+      <div class="section-toolbar"><div><h2>Appointments</h2><p>Scheduled visits in this demo</p></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Department</th><th>Time</th><th>Status</th></tr></thead><tbody id="appointment-table"></tbody></table></div></div>
+    </section>
+    <footer>CarePoint <span>·</span> Student demonstration project</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
